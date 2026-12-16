@@ -10,7 +10,11 @@ SmartHub는 사용하지 않는 Samsung Galaxy A23을 가로형 스마트 디스
 
 ## 시작하기
 
-Android Studio에서 이 폴더를 열고 **Sync Project with Gradle Files**를 실행한다. Gradle JDK는 Java 25가 필요하고, SDK Manager에서 Android SDK Platform 37 및 Build-Tools 36.0.0을 확인한다.
+1. VS Code에서 바탕화면의 `SmartHub` 폴더를 열고 Kotlin 파일을 작성한다.
+2. Galaxy A23에서 USB 디버깅을 켜고 연결한 뒤 `Ctrl+Shift+B`를 누른다. **SmartHub: Run App**이 Debug APK를 빌드하고 선택한 기기에 설치해 실행한다.
+3. 기기 없이 빌드할 때는 **Tasks: Run Task → SmartHub: Build Debug APK**를 선택한다. APK 위치는 **SmartHub: Open APK Folder**로 열 수 있다.
+
+JDK 25, Android SDK Platform 37, Build-Tools 36.0.0 및 Platform-Tools를 사용한다. Android Studio는 SDK 관리와 Compose 미리보기에 사용할 수 있다. [VS Code 사용법](docs/VSCODE_GUIDE.md)과 [문제 해결](docs/TROUBLESHOOTING.md)을 참고한다.
 
 ```powershell
 .\gradlew.bat --version

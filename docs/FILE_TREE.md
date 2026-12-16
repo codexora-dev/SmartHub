@@ -5,6 +5,13 @@
 ```text
 SmartHub/
 ├── .gitignore
+├── .gitattributes
+├── .vscode/
+│   ├── extensions.json
+│   ├── settings.json
+│   └── tasks.json
+├── scripts/
+│   └── smarthub.ps1
 ├── README.md
 ├── build.gradle.kts
 ├── settings.gradle.kts

@@ -1,0 +1,40 @@
+{
+  "files.encoding": "utf8",
+  "files.associations": {
+    "*.gradle.kts": "kotlin"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell": {
+      "source": "PowerShell"
+    }
+  },
+  "[kotlin]": {
+    "editor.defaultFormatter": "jetbrains.kotlin-server",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml"
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "files.exclude": {
+    "**/.gradle": true,
+    "**/.kotlin": true,
+    "**/.idea": true,
+    "**/build": true
+  },
+  "search.exclude": {
+    "**/.gradle": true,
+    "**/.kotlin": true,
+    "**/build": true
+  },
+  "files.watcherExclude": {
+    "**/.gradle/**": true,
+    "**/.kotlin/**": true,
+    "**/build/**": true
+  },
+  "git.openRepositoryInParentFolders": "never"
+}

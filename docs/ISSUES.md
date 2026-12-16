@@ -6,7 +6,9 @@
 | Gradle Wrapper | 백업 JAR의 SHA-256이 공식 9.6.0 JAR과 달라, 공식 체크섬으로 검증한 JAR을 적용했다. |
 | SDK 로컬 경로 | Windows 경로의 드라이브 구분자와 역슬래시를 Java properties 형식으로 이스케이프한 뒤 Lint를 다시 실행했다. |
 | Lint 경고 | 오류 0건, 경고 21건. 의존성 업데이트 안내 12건, 방향 지정 1건, 기존 예제의 SDK 버전 분기 1건, 미사용 템플릿 색상 7건이다. |
-| Git 저장소 범위 | Git 루트가 바탕화면이므로 SmartHub 밖 변경도 같은 저장소에 보인다. 커밋을 준비할 때 SmartHub 경로만 지정하고 스테이징 결과를 확인한다. |
+| Git 브랜치 | SmartHub 폴더가 독립 Git 루트다. `main`은 `origin/main`을 추적한다. GitHub 저장소 기본 브랜치는 `master`로 확인되어 GitHub 화면에서는 `main`을 선택해야 현재 코드가 보인다. |
+| VS Code Kotlin 분석 | Kotlin by JetBrains의 가져오기가 성공했다. Android Gradle Plugin 지원은 실험적이다. 편집기 진단과 Gradle 컴파일 결과가 다르면 우선 Gradle 빌드 출력을 확인한다. |
+| SDK XML 메타데이터 | SDK Command-line Tools 20.0은 일부 XML v4 메타데이터에서 경고를 출력했다. SDK Manager 버전 조회와 Debug 빌드는 성공했다. |
 | Galaxy A23 | 환경 구축 시점에 ADB에 연결된 기기가 없었다. 실제 가로 모드, 화면 표시, 설치 및 실행 테스트가 남았다. |
 | 대화면 회전 | Android 17 대상 앱은 큰 화면에서 시스템이 방향 지정 값을 무시할 수 있다. 실제 화면은 가로를 우선 설계하되 창의 실제 크기에 따라 배치한다. |
 | 멜론 | 공개 API 제공 여부, 미디어 세션 접근, 재생 위치 제어, 검색과 곡 지정 재생은 별도로 검증한다. 공식 앱과 허용된 접근을 사용한다. |

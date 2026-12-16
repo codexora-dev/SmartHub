@@ -12,12 +12,16 @@ local.properties
 *.apk
 *.aab
 
+# Personal overrides. Shared VS Code settings and tasks are tracked.
+/.vscode/*.local.json
+
 # Local configuration and credentials
 .env
 .env.*
 !.env.example
 secrets.properties
 keystore.properties
+key.properties
 signing.properties
 credentials.json
 google-services.json

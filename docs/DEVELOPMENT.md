@@ -2,10 +2,10 @@
 
 ## Windows 11 설정
 
-1. Android Studio에서 바탕화면의 SmartHub 폴더를 연다. 루트에 `settings.gradle.kts`와 `gradlew.bat`가 보여야 한다.
-2. SDK Manager에서 Android SDK Platform 37, Build-Tools 36.0.0, Platform-Tools를 준비한다. Android Studio가 생성하는 `local.properties`의 `sdk.dir` 또는 환경 변수 `ANDROID_HOME`이 설치 경로를 가리키는지 확인한다.
-3. Android Studio의 Gradle 설정에서 Wrapper를 사용한다. Gradle JDK는 내장 Java 25 JBR 또는 설치된 Java 25 JDK를 선택한다. PowerShell에서도 `JAVA_HOME`을 Java 25 JDK로 설정할 수 있다. 앱의 Java 및 Kotlin 바이트코드 대상은 11이고, Gradle 데몬의 JDK 25는 `gradle/gradle-daemon-jvm.properties`에서 지정한다.
-4. **File → Sync Project with Gradle Files**로 동기화한다.
+1. VS Code에서 바탕화면의 SmartHub 폴더를 연다. 루트에 `settings.gradle.kts`와 `gradlew.bat`가 보여야 한다.
+2. SDK Manager에서 Android SDK Platform 37, Build-Tools 36.0.0, Platform-Tools 및 Command-line Tools를 확인한다. 자동화는 `local.properties`의 `sdk.dir`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, Windows 기본 SDK 경로 순서로 SDK를 찾는다.
+3. PowerShell의 `JAVA_HOME` 또는 `PATH`에서 Java 25 JDK를 사용할 수 있는지 확인한다. 앱의 JVM 바이트코드 대상은 11이고 Gradle 데몬의 JDK 25는 `gradle/gradle-daemon-jvm.properties`에서 지정한다.
+4. VS Code에서 **SmartHub: Check Environment**를 실행한다. 이후 빌드와 ADB 작업은 Android Studio를 열지 않은 상태에서도 실행할 수 있다. Android Studio로 작업할 때는 Gradle Wrapper와 Java 25 JDK 또는 내장 Java 25 JBR을 선택하고 **File → Sync Project with Gradle Files**를 사용한다.
 
 ## PowerShell 검증
 
@@ -17,7 +17,7 @@
 .\gradlew.bat :app:assembleDebugAndroidTest
 ```
 
-Debug APK는 `app/build/outputs/apk/debug/app-debug.apk`에 있다. 테스트 결과는 `app/build/reports/tests/testDebugUnitTest/index.html`, Lint 결과는 `app/build/reports/lint-results-debug.html`에서 확인한다. `assembleDebugAndroidTest`는 기기용 테스트 APK를 생성한다. USB 디버깅을 켠 A23을 연결하고 USB 디버깅 요청을 허용한 다음 `adb devices -l`에서 `device` 상태가 표시되면 Android Studio에서 `app`을 실행한다. 기기 테스트는 `.\gradlew.bat :app:connectedDebugAndroidTest`로 실행한다.
+Debug APK는 `app/build/outputs/apk/debug/app-debug.apk`에 있다. 테스트 결과는 `app/build/reports/tests/testDebugUnitTest/index.html`, Lint 결과는 `app/build/reports/lint-results-debug.html`에서 확인한다. `assembleDebugAndroidTest`는 기기용 테스트 APK를 생성한다. USB 디버깅을 켠 A23을 연결하고 디버깅 요청을 허용한 다음 **SmartHub: Check Devices**에서 `device` 상태가 표시되면 `Ctrl+Shift+B`를 누른다. VS Code의 작업별 사용법은 [VS Code 가이드](VSCODE_GUIDE.md)에 있다. 기기 테스트는 `.\gradlew.bat :app:connectedDebugAndroidTest`로 실행한다.
 
 ## 시스템 기능을 도입할 때
 
@@ -36,6 +36,6 @@ Debug APK는 `app/build/outputs/apk/debug/app-debug.apk`에 있다. 테스트 �
 
 ## Git과 비밀 관리
 
-현재 Git 루트는 바탕화면이다. SmartHub 폴더에서 `git status --short -- .`과 `git diff -- .`로 이 프로젝트만 확인한다. 스테이징할 때도 이 폴더에서 `git add -- .`처럼 경로를 제한하고 `git diff --cached --name-only`로 범위를 확인한다.
+Git 루트는 바탕화면의 SmartHub 폴더이며 작업 브랜치는 `main`, 추적 브랜치는 `origin/main`이다. GitHub 저장소의 기본 브랜치는 `master`이므로 GitHub 화면에서 작업 내용을 보려면 `main`으로 전환한다. 스테이징할 파일은 `git status`와 `git diff --cached --name-only`로 확인한다. `.vscode/`의 공통 설정과 `scripts/`는 공유하고, 개인 설정·키·캐시·APK는 Git에서 제외한다.
 
 로컬 키와 토큰은 환경 변수나 Git에서 제외한 `secrets.properties`에 둔다. 배포 서명 정보는 `keystore.properties` 또는 CI의 비밀 저장소에서 관리한다. Gradle로 주입하더라도 APK에 포함된 값은 추출할 수 있다. 공개 클라이언트 키에는 제공자가 지원하는 앱 서명·패키지·API 범위 제한을 적용하고, 서버용 비밀은 APK에 넣지 않는다. OAuth 흐름을 사용하면 공식 네이티브 앱 인증 방식을 따르고 토큰이 로그나 리소스에 기록되지 않도록 한다.
